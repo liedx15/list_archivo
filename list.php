@@ -17,6 +17,36 @@
 include_once( dPgetConfig('root_dir') . '/modules/helpdesk/helpdesk.functions.php' );
 include_once("./modules/helpdesk/config.php");
 
+// Permite limpiar filtros persistidos en estado (AppUI) desde el botón "Limpiar campos"
+$clearFilters = (int) dPgetParam($_GET, 'clear_filters', 0);
+if ($clearFilters === 1) {
+    $stateKeysToClear = array(
+        'HelpDeskCallType',
+        'HelpDeskStatus',
+        'HelpDeskPriority',
+        'HelpDeskSeverity',
+        'HelpDeskSource',
+        'HelpDeskOS',
+        'HelpDeskApplication',
+        'HelpDeskCompany',
+        'HelpDeskProject',
+        'HelpDeskAssignedTo',
+        'HelpDeskRequestor',
+        'HelpDeskFuncionalResp',
+        'HelpDeskTechnicalResp',
+        'HelpDeskClientResp',
+        'HelpDeskStartDate',
+        'HelpDeskEndDate',
+        'HelpDeskComplexity',
+        'HelpDeskTags',
+        'HelpDeskListPage',
+    );
+
+    foreach ($stateKeysToClear as $stateKey) {
+        $AppUI->setState($stateKey, null);
+    }
+}
+
 $allowedCompanies = getAllowedCompanies();
 // $allowedProjects = getAllowedProjects(0,1);
 
@@ -1148,7 +1178,7 @@ if (!empty($HELPDESK_CONFIG['search_inactivity'])) {
 
 // Fin 39257 
 //"Clean form" button
-$selectors[] = '<td>&nbsp;</td><td align="left"><input type="button" class="button" value="Limpiar campos" name="cleanform" onclick="cleanForm(); submit();"></td>';
+$selectors[] = '<td>&nbsp;</td><td align="left"><input type="button" class="button" value="Limpiar campos" name="cleanform" onclick="cleanForm();"></td>';
 
 $where = getItemPerms();
 
