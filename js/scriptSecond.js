@@ -348,29 +348,9 @@ function changeList(opt) {
 }
 
 function cleanForm(){
-    var fullaccess = $('.fullaccess').val();
-    document.getElementById('itemid').value='';
-    document.getElementById('search').value='';
-    document.getElementById('start_date').value='';
-    document.getElementById('end_date').value='';
-    document.getElementById('task_end_date').value='';
-    document.getElementById('task_start_date').value='';
-    document.getElementById('item_tags').value='';
-    document.getElementById('item_associated_RFC').value='';
-    document.getElementById('search_summary').value='';
-    document.getElementById('call_type').selectedIndex = 0;
-    document.getElementById('status').selectedIndex = 0;
-    document.getElementById('priority').selectedIndex = 0;
-    document.getElementById('project').selectedIndex = 0;
-    document.getElementById('assigned_to').selectedIndex = 0;
-    document.getElementById('requestor').selectedIndex = 0;
-    document.getElementById('complexity').selectedIndex = 0;
-    document.getElementById('client_resp').selectedIndex = 0;
-    if (fullaccess) {
-    document.getElementById('company').selectedIndex = 0;
-    document.getElementById('funcional_resp').selectedIndex = 0;
-    document.getElementById('technical_resp').selectedIndex = 0;
-    }
+    var m = $('input[name="m"]').val() || 'helpdesk';
+    var a = $('input[name="a"]').val() || 'list';
+    window.location.href = 'index.php?m=' + encodeURIComponent(m) + '&a=' + encodeURIComponent(a) + '&clear_filters=1';
 }
 
 function updateStatus(obj){
